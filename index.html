@@ -206,13 +206,18 @@ article .lit li{font-size:15.5px;margin-bottom:6px}
 .eph{font-size:20px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}.eph i{width:12px;height:12px;border-radius:50%;background:var(--c)}
 .card .u{font-family:Literata,serif;font-style:italic;color:var(--ink);font-size:16px;margin:0}
 article .sub2{font-family:Literata,serif;font-style:italic;font-size:20px;margin:6px 0 4px}
+#q{width:100%;max-width:640px;font:inherit;font-size:18px;padding:10px 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--bg);color:var(--ink)}
+#q:focus{outline:none;border-color:var(--ink)}
+.sr{display:block;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);color:inherit;text-decoration:none;max-width:78ch}
+.sr .y{font-size:13px;color:var(--mute)}.sr b{display:block;font-family:Literata,serif;font-size:18px;margin:2px 0}
+.sr p{margin:0;font-size:14.5px;color:var(--mute)}.sr mark{background:color-mix(in srgb,gold 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Chronos"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"></head>
 <body>
 <header>
  <div class="top">
   <h1><span class="cross" aria-hidden="true"></span>Chronos</h1>
-  <nav aria-label="Bereiche"><a href="#zeitleiste" data-n="zeitleiste">Zeitleiste<span class="wd">&nbsp;und Karte</span></a><a href="#artikel" data-n="artikel">Dossiers</a><a href="#portraets" data-n="portraets">Porträts</a><a href="#alltag" data-n="alltag">Alltag</a></nav>
+  <nav aria-label="Bereiche"><a href="#zeitleiste" data-n="zeitleiste">Zeitleiste<span class="wd">&nbsp;und Karte</span></a><a href="#artikel" data-n="artikel">Dossiers</a><a href="#portraets" data-n="portraets">Porträts</a><a href="#alltag" data-n="alltag">Alltag</a><a href="#suche" data-n="suche" aria-label="Suche">Suche</a></nav>
  </div>
  <p class="sub">Geschichte von der Antike bis ins 20. Jahrhundert: erst die Kurzfassung, dann der Artikel.</p>
 </header>
@@ -248,6 +253,13 @@ article .sub2{font-family:Literata,serif;font-style:italic;font-size:20px;margin
  <h2 style="font-size:30px;margin-bottom:6px">Alltag und Zeugnisse</h2>
  <p style="color:var(--mute);margin:0 0 20px;max-width:70ch">Wie lebten gewöhnliche Menschen, und was haben sie selbst hinterlassen? Archäologie, Tagebücher, Briefe und Berichte, jeweils mit einer Einordnung, wie weit man den Quellen trauen kann.</p>
  <div id="zlist"></div>
+</div></section>
+<section data-v="suche"><div class="wrap">
+ <h2 style="font-size:30px;margin-bottom:6px">Suche</h2>
+ <p style="color:var(--mute);margin:0 0 14px;max-width:70ch">Durchsucht Ereignisse, Artikel, Dossiers, Porträts und Alltag nach Personen, Orten und Begriffen.</p>
+ <input id="q" type="search" placeholder="z. B. Dufour, Gotthard, Inflation" autocomplete="off" enterkeyhint="search" aria-label="Suchbegriff">
+ <p id="qinfo" class="count"></p>
+ <div id="qres"></div>
 </div></section>
 <section data-v="a"><div class="wrap"><article id="art"></article></div></section>
 <script>
@@ -896,11 +908,12 @@ function collCards(c){const K=CK[c],ks=Object.keys(K.m).sort((x,y)=>K.m[x].y-K.m
 let booted=false;
 function route(){
  const h=decodeURIComponent(location.hash.slice(1))||"zeitleiste";let v="zeitleiste",n="zeitleiste";
- if(h==="artikel"){v=n="artikel"}else if(h==="portraets"||h==="alltag"){v=n=h}else if(/^[pz]-/.test(h)){v="a";n=h[0]==="p"?"portraets":"alltag"}else if(h.startsWith("a-")){v="a";n="artikel"}else if(h.startsWith("x-")){v="a"}
+ if(h==="artikel"){v=n="artikel"}else if(h==="suche"){v=n="suche"}else if(h==="portraets"||h==="alltag"){v=n=h}else if(/^[pz]-/.test(h)){v="a";n=h[0]==="p"?"portraets":"alltag"}else if(h.startsWith("a-")){v="a";n="artikel"}else if(h.startsWith("x-")){v="a"}
  document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));
  document.querySelectorAll("nav a[data-n]").forEach(a=>{if(a.dataset.n===n)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  if(v==="zeitleiste"){if(!booted){booted=true;setVB(boxVB(EU,0));if(!h.startsWith("e-"))fitVisible()}if(h.startsWith("e-")&&byId[h.slice(2)])open(h.slice(2));else if(sel||!$("detv").hidden){showList();fitVisible()}else draw()}
  if(v==="artikel")cards();
+ if(v==="suche"){sixLoad();setTimeout(()=>$("q").focus(),50)}
  if(v==="portraets")collCards("p");if(v==="alltag")collCards("z");
  if(v==="a"){const k=h.slice(2);if(/^[pz]-/.test(h))collView(h[0],k);else if(h.startsWith("x-"))xarticle(k);else if(DOSM[k])dossier(k);else article(k)}
 }
@@ -915,6 +928,32 @@ document.addEventListener("click",ev=>{
 });
 document.addEventListener("pointerover",ev=>{const b=ev.target.closest?.(".ev");const id=b?b.dataset.ev:null;if(id!==hov&&(b||hov)){hov=id;draw()}});
 addEventListener("hashchange",route);
+/* Suche */
+const nch=c=>{const b=c.normalize("NFD").replace(/[\u0300-\u036f]/g,"");return (b.length===1?b:c).toLowerCase()};
+const nrm=s=>Array.from(s,nch).join("");
+let SIX=null,qT=0;
+function sixLoad(){if(!SIX)SIX=fetch("art/such.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ const m={};d.forEach(([k,id,t])=>{m[k+":"+id]=t});const out=[];
+ E.forEach(e=>{const t=e.t,x=m["x:"+e.id]||"",tx=(e.o||"")+" "+(e.k||"").replace(/<[^>]+>/g,"")+" "+x;out.push({k:AX.has(e.id)?"x":"e",id:e.id,t,y:e.d,c:col(e),tx,nt:nrm(t+" "+(e.o||"")),nx:nrm(tx)})});
+ Object.keys(DOSM).forEach(id=>{const t=DOSM[id].t,tx=m["a:"+id]||"";out.push({k:"a",id,t,y:"Dossier · "+DOSM[id].d,tx,nt:nrm(t),nx:nrm(tx)})});
+ Object.keys(A).forEach(id=>{const a=A[id],t=a.t,tx=(a.lead+" "+a.s.map(s=>s[1]).join(" ")).replace(/<[^>]+>/g," ");out.push({k:"a",id,t,y:"Dossier · "+a.d,tx,nt:nrm(t),nx:nrm(tx)})});
+ [["p",PORM,"Porträt"],["z",ALLM,"Alltag"]].forEach(([k,M,lab])=>Object.keys(M).forEach(id=>{const t=M[id].t,tx=(M[id].u||"")+" "+(m[k+":"+id]||"");out.push({k,id,t,y:lab+" · "+M[id].d,tx,nt:nrm(t+" "+(M[id].u||"")),nx:nrm(tx)})}));
+ return out}).catch(()=>{SIX=null;return null});return SIX}
+function snip(it,terms){const i=terms.map(t=>it.nx.indexOf(t)).filter(i=>i>=0).sort((a,b)=>a-b)[0];if(i===undefined)return esc(it.tx.slice(0,180))+"…";
+ let a=Math.max(0,i-70),b=Math.min(it.tx.length,i+150);if(a>0){const sp=it.tx.indexOf(" ",a);if(sp>=0&&sp<i)a=sp+1}{const sp=it.tx.lastIndexOf(" ",b);if(b<it.tx.length&&sp>i)b=sp}let s=it.tx.slice(a,b),ns=it.nx.slice(a,b);
+ const marks=[];terms.forEach(t=>{let j=0;while((j=ns.indexOf(t,j))>=0){marks.push([j,j+t.length]);j+=t.length}});marks.sort((x,y)=>x[0]-y[0]);
+ let o="",p=0;marks.forEach(([x,y])=>{if(x<p)return;o+=esc(s.slice(p,x))+"<mark>"+esc(s.slice(x,y))+"</mark>";p=y});o+=esc(s.slice(p));return (a>0?"…":"")+o+(b<it.tx.length?"…":"")}
+async function doSearch(){const q=$("q").value.trim(),terms=nrm(q).split(/\s+/).filter(t=>t.length>1);
+ if(!terms.length){$("qinfo").textContent="";$("qres").innerHTML="";return}
+ $("qinfo").textContent="Suche …";const all=await sixLoad();if(!all){$("qinfo").textContent="Der Suchindex konnte nicht geladen werden.";return}
+ if(q!==$("q").value.trim())return;
+ const r=[];all.forEach(it=>{let sc=0;for(const t of terms){const inT=it.nt.includes(t),inX=it.nx.includes(t);if(!inT&&!inX)return;sc+=inT?50:0;if(inX){let n=0,j=0;while(n<20&&(j=it.nx.indexOf(t,j))>=0){n++;j+=t.length}sc+=n}}r.push([sc,it])});
+ r.sort((a,b)=>b[0]-a[0]);
+ const href=it=>it.k==="x"?"#x-"+it.id:it.k==="e"?"#e-"+it.id:"#"+it.k+"-"+it.id;
+ $("qinfo").textContent=r.length?(r.length+" Treffer"+(r.length>80?", die ersten 80 werden angezeigt":"")):"Keine Treffer.";
+ $("qres").innerHTML=r.slice(0,80).map(([,it])=>`<a class="sr" href="${href(it)}"><span class="y">${esc(it.y)}</span><b>${esc(it.t)}</b><p>${snip(it,terms)}</p></a>`).join("")}
+$("q").addEventListener("input",()=>{clearTimeout(qT);qT=setTimeout(doSearch,160)});
+
 addEventListener("keydown",ev=>{if(!sel||ev.target.closest("input,textarea")||!["ArrowLeft","ArrowRight"].includes(ev.key))return;const list=E.filter(vis),i=list.findIndex(x=>x.id===sel),n=list[i+(ev.key==="ArrowRight"?1:-1)];if(n)go(n.id)});
 const ro=new ResizeObserver(()=>{if(svg.clientWidth){const c={x:vb.x+vb.w/2,y:vb.y+vb.h/2},h=vb.w*asp();setVB({x:vb.x,y:c.y-h/2,w:vb.w,h})}});ro.observe(svg);
 chips();timeline();route();
