@@ -1441,5 +1441,10 @@ const ro=new ResizeObserver(()=>{if(svg.clientWidth){const c={x:vb.x+vb.w/2,y:vb
 chips();timeline();route();
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));</script></body>
+<script>if("serviceWorker" in navigator){const sw=navigator.serviceWorker;let had=!!sw.controller,neu=false,ber=false,weg=false;
+const neuLaden=()=>{if(neu&&!weg){weg=true;location.reload()}};
+["pointerdown","keydown","wheel"].forEach(t=>addEventListener(t,()=>{ber=true},{capture:true,passive:true}));
+sw.addEventListener("controllerchange",()=>{if(!had){had=true;return}neu=true;if(!ber)neuLaden()});
+addEventListener("hashchange",neuLaden);
+addEventListener("load",()=>sw.register("sw.js",{updateViaCache:"none"}).then(r=>{const suche=()=>r.update().catch(()=>{});suche();document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(neu)neuLaden();else suche()})}).catch(()=>{}))}</script></body>
 </html>
