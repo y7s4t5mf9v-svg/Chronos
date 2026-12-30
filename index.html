@@ -13,7 +13,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121315);--ink:light-dark(#17181b,#ecebe7);--mute:light-dark(#5b5f66,#a4a8ae);
 --line:light-dark(#e4e2de,#2a2c30);--soft:light-dark(#f4f2ef,#1c1e21);--red:light-dark(#1f2328,#ecebe7);--acc:light-dark(#1f2328,#ecebe7);--band:light-dark(#1f2328,#17191c);
---sea:light-dark(#c9dbe6,#0d1a24);--land:light-dark(#f7f4ee,#2a2d31);--coast:light-dark(#9fb3c0,#46505a);--border:light-dark(#c9bfb3,#4a4d52);
+--hb:light-dark(#ffffff,#14171b);--hv:light-dark(#17181b,#f1f0ec);--sea:light-dark(#c9dbe6,#0d1a24);--land:light-dark(#f7f4ee,#2a2d31);--coast:light-dark(#9fb3c0,#46505a);--border:light-dark(#c9bfb3,#4a4d52);
 --ant:light-dark(#94660f,#e0ad48);--mit:light-dark(#7b3f8c,#c890d8);--fnz:light-dark(#1f5fa8,#74aaea);--rev:light-dark(#0f7a6c,#4cc2b0);--jh:light-dark(#4a5563,#b4c2d0);--ch:light-dark(#d52b1e,#ff6b5e);--flag:#d52b1e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -71,6 +71,30 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .maplegend span{display:inline-flex;align-items:center;gap:6px}
 .maplegend i{display:inline-block;width:22px;border-top:3px dashed var(--ink)}
 .maplegend i.l{border-top:2px dotted var(--ink)}
+.mapbox.her{display:flex;flex-direction:column}.mapbox.her #map{flex:1 1 0;height:auto;min-height:0}.mapbox.her .maplegend{display:none}
+#map .hf{stroke:none}#map .hr{fill:none;stroke:var(--hb);stroke-width:1.3;stroke-linejoin:round}
+#map .hr.vag{stroke:var(--hv);stroke-width:2.2;stroke-dasharray:.1 4.6;stroke-linecap:round}
+#map .hsel{fill:#fff;fill-opacity:.16;stroke:#fff;stroke-width:3;stroke-linejoin:round}
+#map .hreich{fill:none;stroke:var(--hv);stroke-width:2;stroke-dasharray:8 5;stroke-linejoin:round}
+#map .hl{fill:#fff;stroke:#101216;stroke-opacity:.85;font-weight:600}
+.hsw{position:absolute;left:12px;top:12px;height:44px;border:0;border-radius:10px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.18);padding:0 10px 0 13px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+.hsw i{width:34px;height:20px;border-radius:10px;background:var(--mute);position:relative;transition:background .15s}.hsw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.hsw[aria-checked=true] i{background:#2f8f5b}.hsw[aria-checked=true] i::after{transform:translateX(14px)}
+.hp{flex:none;background:var(--bg);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px)*0);touch-action:manipulation}
+.hp[hidden],.hi[hidden]{display:none}
+.hph{display:flex;align-items:center;gap:10px;min-height:36px}.hph b{font-family:Literata,serif;font-size:20px;white-space:nowrap}.hph span{flex:1;font-size:14px;line-height:1.25;color:var(--mute)}
+.hph button{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:none;font-family:Literata,serif;font-weight:700;font-style:italic;font-size:16px;cursor:pointer}
+.hpr{position:relative;margin:0 6px}
+.hpr input{-webkit-appearance:none;appearance:none;display:block;width:calc(100% + 28px);margin:0 -14px;height:36px;background:none;cursor:pointer}
+.hpr input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}.hpr input::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+.hpr input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+.hpr input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+.hpr input:focus-visible{outline:3px solid #f5b800;outline-offset:-2px;border-radius:8px}
+.hpt{position:relative;height:28px;margin-top:-6px}.hpt button{position:absolute;transform:translateX(-50%);border:0;background:none;width:44px;height:28px;padding:0;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute);cursor:pointer}.hpt button[aria-current]{color:var(--ink);font-weight:700}
+.hi{position:absolute;left:10px;right:10px;bottom:calc(var(--hph,110px) + 10px);max-width:440px;max-height:calc(100% - var(--hph,110px) - 66px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--bg);border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35);padding:12px 52px 12px 14px;font-size:14.5px;line-height:1.4;border-left:6px solid var(--c,var(--line))}
+.hi h3{font-size:18px}.hi p{margin:5px 0 0}.hi .hw{font-weight:600}.hi small{display:block;margin-top:7px;color:var(--mute);font-size:12.5px;line-height:1.35}
+.hi .hx{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--mute)}
+.hi .he{display:flex;flex-direction:column;margin-top:6px}.hi .he button{border:0;background:none;text-align:left;padding:7px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 40%,transparent);text-underline-offset:2px}
 .side{padding:18px max(16px,2.5vw) 60px;border-left:1px solid var(--line)}
 .filters{display:grid;gap:8px;margin-bottom:6px}
 .fg{display:flex;flex-wrap:wrap;gap:6px}
@@ -140,16 +164,20 @@ section[data-v]{display:none}section[data-v].on{display:block}
 .crumb:hover{color:var(--red)}
 .toc{margin:20px 0 8px;padding:14px 18px 8px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}.toc b{display:block;font-family:"Source Sans 3",sans-serif;font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}.toc ol{margin:0;padding-left:1.7em;columns:2 15em;column-gap:28px}article .toc li{font-family:"Source Sans 3",sans-serif;font-size:15.5px;line-height:1.35;margin:0 0 8px;break-inside:avoid;color:var(--mute)}.toc li::marker{font-size:14px;font-variant-numeric:tabular-nums}.toc a{color:var(--ink);text-decoration:none}
 .nodeep{margin-top:22px;font-size:14px;color:var(--mute)}
+@media(min-width:901px){.mapbox.her{height:calc(100vh - 61px);height:calc(100dvh - 61px)}}
 @media(max-width:900px){
  .app{grid-template-columns:minmax(0,1fr)}
- .mapbox{height:32vh;height:32dvh;z-index:5;border-bottom:1px solid var(--line)}
+ .app{--mh:32vh;--rh:68vh}.app.her{--mh:58vh;--rh:42vh}
+ @supports(height:1dvh){.app{--mh:32dvh;--rh:68dvh}.app.her{--mh:58dvh;--rh:42dvh}}
+ .mapbox{height:var(--mh);z-index:5;border-bottom:1px solid var(--line)}
  .side{border-left:0;padding-top:14px}
- .strip{top:calc(32vh - 3px);top:calc(32dvh - 3px);margin-top:-17px;padding-top:3px}
+ .strip{top:calc(var(--mh) - 3px);margin-top:-17px;padding-top:3px}
  .app.open{grid-template-columns:minmax(0,1fr)}
- .rail{top:calc(32vh + var(--sh,44px) - 1px);top:calc(32dvh + var(--sh,44px) - 1px);max-height:calc(68vh - var(--sh,52px) - 8px);max-height:calc(68dvh - var(--sh,52px) - 8px)}
+ .rail{top:calc(var(--mh) + var(--sh,44px) - 1px);max-height:calc(var(--rh) - var(--sh,52px) - 8px)}
  .body.open{grid-template-columns:5.9em minmax(0,1fr);gap:0 14px}
  .rb{padding:5px 4px 5px 6px}.rb b{font-size:12px}.rb span{font-size:11.5px;-webkit-line-clamp:3}
  .maplegend{display:none}
+ .hsw{left:8px;top:8px;height:36px;border-radius:8px;font-size:13px;padding:0 8px 0 10px}.hp{padding:4px 14px 6px}
  .mapctl{flex-direction:row;top:8px;right:8px;gap:5px}.mapctl button{width:36px;height:36px;font-size:19px;border-radius:8px}.mapctl button.wide{width:auto;padding:0 8px;font-size:12px}
  .sub{display:none}
  header{padding-top:max(4px,env(safe-area-inset-top,0px))}
@@ -277,10 +305,13 @@ a.gl:hover{text-decoration-style:solid}
 </header>
 <section data-v="zeitleiste">
  <div class="app">
-  <div class="mapbox">
-   <svg id="map" role="img" aria-label="Karte mit den Orten der Ereignisse"><rect x="-500" y="-500" width="3000" height="3000" style="fill:var(--sea)"/><defs id="gdef"></defs><g id="grob"><path class="landp" id="land" vector-effect="non-scaling-stroke"/><path class="flp" id="flg" transform="scale(.05)" vector-effect="non-scaling-stroke"/><path class="seep" id="seeg" transform="scale(.05)" vector-effect="non-scaling-stroke"/><path class="bord" id="bord" vector-effect="non-scaling-stroke"/></g><g id="fein"></g><clipPath id="landclip"><use href="#land"/></clipPath><g id="ge" clip-path="url(#landclip)"></g><g id="gel"></g><g id="gl"></g><g id="gr"></g><g id="gc"></g><g id="gm"></g></svg>
+  <div class="mapbox" id="mapbox">
+   <svg id="map" role="img" aria-label="Karte mit den Orten der Ereignisse"><rect x="-500" y="-500" width="3000" height="3000" style="fill:var(--sea)"/><defs id="gdef"></defs><defs id="ghd"></defs><g id="grob"><path class="landp" id="land" vector-effect="non-scaling-stroke"/><path class="flp" id="flg" transform="scale(.05)" vector-effect="non-scaling-stroke"/><path class="seep" id="seeg" transform="scale(.05)" vector-effect="non-scaling-stroke"/><path class="bord" id="bord" vector-effect="non-scaling-stroke"/></g><g id="fein"></g><clipPath id="landclip"><use href="#land"/></clipPath><g id="gh" clip-path="url(#landclip)"></g><g id="gho"></g><g id="ghl"></g><g id="ge" clip-path="url(#landclip)"></g><g id="gel"></g><g id="gl"></g><g id="gr"></g><g id="gc"></g><g id="gm"></g></svg>
    <div class="mapctl"><button type="button" id="zin" aria-label="Hineinzoomen">+</button><button type="button" id="zout" aria-label="Herauszoomen">−</button><button type="button" id="zeu" class="wide" aria-label="Europa zeigen">EU</button><button type="button" id="zw" class="wide" aria-label="Welt zeigen">Welt</button></div>
    <div class="maplegend"><span><i></i>Route oder Feldzug</span><span><i class="l"></i>Vorgeschichte</span><span>Gestrichelt: heutige Grenzen</span></div>
+   <button type="button" class="hsw" id="hsw" role="switch" aria-checked="false">Herrschaft<i aria-hidden="true"></i></button>
+   <div class="hi" id="hi" role="region" aria-live="polite" aria-label="Angaben zum Gebiet" hidden></div>
+   <div class="hp" id="hp" hidden><div class="hph"><b id="hst"></b><span id="hsu"></span><button type="button" id="hinfo" aria-label="Hinweise und Quellen zum Zeitstand">i</button></div><div class="hpr"><input type="range" id="hr" min="0" max="7" step="1" value="0" aria-label="Zeitstand"><div class="hpt" id="hpt"></div></div></div>
   </div>
   <div class="side" id="side">
    <div class="strip" id="strip"><div class="eps" id="fEp" role="group" aria-label="Epoche"></div></div>
@@ -1131,17 +1162,18 @@ const P=([lat,lon])=>[(lon+180)/360*W,R*(Math.PI-Math.log(Math.tan(Math.PI/4+lat
 const svg=$("map");
 $("land").setAttribute("d",MAP.L);$("bord").setAttribute("d",MAP.B);$("flg").setAttribute("d",MAP.R);$("seeg").setAttribute("d",MAP.S);
 /* Feinkarte: Küsten, Seen, Flüsse und Grenzen in Kacheln (art/karte.json), ab mittlerer Vergrösserung statt der Übersicht */
-let FK=null,fkLaden=null,feinKey="";const FKR={};
+let feinO="";let FK=null,fkLaden=null,feinKey="";const FKR={};
 function uferlinie(d,k,q,x,y){const e=3,x0=x*k*q-e,x1=(x+1)*k*q+e,y0=y*k*q-e,y1=(y+1)*k*q+e,t=d.match(/-?\d+|[Mlz]/g)||[];let o="",i=0;
  while(i<t.length){let a=+t[i+1],b=+t[i+2];const p=[[a,b]];i+=3;if(t[i]==="l")i++;while(i<t.length&&t[i]!=="z"&&t[i]!=="M"){a+=+t[i];b+=+t[i+1];p.push([a,b]);i+=2}if(t[i]==="z")i++;p.push(p[0]);
   let an=false;for(let j=1;j<p.length;j++){const u=p[j-1],v=p[j];if(u[0]<=x0&&v[0]<=x0||u[0]>=x1&&v[0]>=x1||u[1]<=y0&&v[1]<=y0||u[1]>=y1&&v[1]>=y1){an=false;continue}if(!an)o+="M"+u[0]+" "+u[1]+"L";o+=v[0]+" "+v[1]+" ";an=true}}return o}
 function fein(){const an=sc()<.13;if(an&&!FK){if(!fkLaden)fkLaden=fetch("art/karte.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{FK=j;fein()}).catch(()=>{setTimeout(()=>{fkLaden=null},15000)});return}
  let key="";const l=[];if(an){const k=FK.k,m=vb.w*.15,X0=Math.max(0,Math.floor((vb.x-m)/k)),X1=Math.floor((vb.x+vb.w+m)/k),Y0=Math.max(0,Math.floor((vb.y-m)/k)),Y1=Math.floor((vb.y+vb.h+m)/k);for(let x=X0;x<=X1;x++)for(let y=Y0;y<=Y1;y++)if(FK.t[x+"_"+y])l.push([x,y]);key="f"+l.join(";")}
  if(key===feinKey)return;feinKey=key;$("grob").style.display=an?"none":"";
- if(!an){$("fein").innerHTML="";$("landclip").innerHTML='<use href="#land"/>';return}
+ if(!an){feinO="";hUeber();$("fein").innerHTML="";$("landclip").innerHTML='<use href="#land"/>';return}
  const z=l.map(([x,y])=>{const n=x+"_"+y,t=FK.t[n];return FKR[n]||(FKR[n]=[t[0],uferlinie(t[0],FK.k,FK.q,x,y),t[1],uferlinie(t[1],FK.k,FK.q,x,y),t[2],t[3],t[4]])}),tr=`transform="scale(${1/FK.q})"`,
   P1=(c,i)=>z.map(t=>t[i]?`<path class="${c}" ${tr} vector-effect="non-scaling-stroke" d="${t[i]}"/>`:"").join("");
- $("fein").innerHTML=P1("landf",0)+P1("flp",4)+P1("flp kl",5)+P1("landsee",2)+P1("kust",3)+P1("kust",1)+P1("bord",6);
+ feinO=P1("flp",4)+P1("flp kl",5)+P1("landsee",2)+P1("kust",3)+P1("kust",1);
+ $("fein").innerHTML=P1("landf",0)+feinO+P1("bord",6);hUeber();
  // Ein einziger Pfad: Mehrere Pfade im clipPath vereinigt Chrome aufwendig und friert dabei sekundenlang ein
  $("landclip").innerHTML=`<path ${tr} d="${z.map(t=>t[0]||"").join("")}"/>`}
 const EU=[P([60,-12]),P([33,42])],WORLD=[P([66,-100]),P([-40,145])];
@@ -1161,11 +1193,53 @@ const routes=e=>!e.r?[]:Array.isArray(e.r[0][0])?e.r:[e.r];
 function smooth(pts){if(pts.length<3)return"M"+pts.map(p=>p.join(" ")).join("L");let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=`C${p1[0]+(p2[0]-p0[0])/6} ${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6} ${p2[1]-(p3[1]-p1[1])/6} ${p2[0]} ${p2[1]}`}return d}
 const EMPC=["#b5651d","#2e6f9e","#7a4ea3","#3f8a4f","#a8323e"];const emps=e=>EMP[e.id]||[];
 const fmtA=a=>a>=1?`ca. ${String(a).replace(".",",")} Mio. km²`:`ca. ${Math.round(a*1000).toLocaleString("de-CH")} 000 km²`.replace(" 000 km²","'000 km²");
-function fitEvent(e){const pts=[P(e.g),...routes(e).flat().map(P),...emps(e).flatMap(x=>x.p.flat()).map(P)],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const far=e.g[1]<-25||e.g[1]>45,mw=emps(e).length?12:e.eps.includes("ch")&&!e.r?9:e.r?12:far?75:40;fly(boxVB([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],.15,mw))}
+function fitEvent(e){if(HE.an){const p=P(e.g);fly(e.y<HVON||e.y>=HBIS||e.g[1]<-25||e.g[1]>60||e.g[0]<26?boxVB(EU,0):boxVB([p,p],0,54));return}const pts=[P(e.g),...routes(e).flat().map(P),...emps(e).flatMap(x=>x.p.flat()).map(P)],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const far=e.g[1]<-25||e.g[1]>45,mw=emps(e).length?12:e.eps.includes("ch")&&!e.r?9:e.r?12:far?75:40;fly(boxVB([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],.15,mw))}
 const T=(x,y,s,txt,cls,size,weight,anchor)=>`<text x="${x}" y="${y}" class="${cls||""}" font-size="${size*s}" stroke-width="${3.5*s}" ${weight?`font-weight="${weight}"`:""} text-anchor="${anchor||"start"}">${txt}</text>`;
 let geKey=0,geLab=[],mks=[],lbs=[];
+/* Zeitregler «Herrschaft»: Herrschaftsgebiete Europas an festen Zeitständen (art/herrschaft.json, Quelle src/herrschaft.txt).
+   Solange er eingeschaltet ist, bleiben Ereignispunkte, Routen und Reichsflächen einzelner Ereignisse ausgeblendet. */
+const HE={an:false,d:null,i:0,k:null,key:"",info:false},HVON=1480,HBIS=1830;
+const hNah=y=>HE.d.reduce((b,a,i)=>Math.abs(a.j-y)<Math.abs(HE.d[b].j-y)?i:b,0);
+function hUeber(){$("gho").innerHTML=!HE.an?"":feinO||'<path class="flp" transform="scale(.05)" vector-effect="non-scaling-stroke" d="'+MAP.R+'"/><path class="landsee" transform="scale(.05)" d="'+MAP.S+'"/><path class="kust" vector-effect="non-scaling-stroke" d="'+MAP.L+'"/>'}
+function hZeichne(s){
+ const a=HE.d[HE.i],key=a.j+"|"+(HE.k||"");
+ if(key!==HE.key){HE.key=key;const tr='transform="scale(.01)" vector-effect="non-scaling-stroke" fill-rule="evenodd"';
+  $("ghd").innerHTML=a.g.filter(g=>g.u).map(g=>`<pattern id="hh-${g.k}" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="${g.c}" fill-opacity=".42"/><path d="M1.75 0V8" stroke="${g.c}" stroke-width="3.5"/></pattern>`).join("");
+  const w=HE.k&&a.g.find(g=>g.k===HE.k);
+  $("gh").innerHTML=a.g.map(g=>`<path class="hf" data-k="${g.k}" ${tr} d="${g.d}" style="fill:${g.u?`url(#hh-${g.k})`:g.c}"/>`).join("")+a.g.filter(g=>g.u).concat(a.g.filter(g=>!g.u)).map(g=>`<path class="hr${g.u?" vag":""}" ${tr} d="${g.d}"/>`).join("")+(a.r?`<path class="hreich" ${tr} d="${a.r}"/>`:"")+(w?`<path class="hsel" ${tr} d="${w.d}"/>`:"")}
+ // Schraffur: Die Pfade sind hundertfach vergrössert, der Musterabstand bleibt beim Zoomen gleich
+ document.querySelectorAll("#ghd pattern").forEach(p=>p.setAttribute("patternTransform",`scale(${s*100}) rotate(45)`));
+ // Namen: grosse Gebiete zuerst, nur wo sie hineinpassen und nichts überdecken
+ const pl=[],o=[],cand=a.g.flatMap(g=>g.l.map((l,n)=>({g,l,n}))).sort((x,y)=>y.l[2]-x.l[2]);
+ const frei=[[vb.x,vb.y,vb.x+vb.w,vb.y+(innerWidth<=900?50:0)*s]];
+ cand.forEach(({g,l:[x,y,r,b],n})=>{if(n&&r<24*s||pl.some(p=>p.k===g.k&&Math.hypot((p[0]+p[2])/2-x,(p[1]+p[3])/2-y)<170*s))return;const gr=r>34*s?14:r>17*s?12.5:11.5;let z=[g.n];const br=t=>t.length*gr*.53*s,platz=Math.max(b*.95,r*2.1);
+  if(br(g.n)>platz&&g.n.includes(" ")){const w=g.n.split(" ");let best=null;for(let i=1;i<w.length;i++){const q=[w.slice(0,i).join(" "),w.slice(i).join(" ")],m=Math.max(...q.map(br));if(!best||m<best[0])best=[m,q]}z=best[1]}
+  const w=Math.max(...z.map(br)),h=z.length*gr*1.12*s;if(w>platz||h>r*2.3)return;
+  const bx=[x-w/2,y-h/2,x+w/2,y+h/2];if(bx[0]<vb.x||bx[2]>vb.x+vb.w||bx[3]>vb.y+vb.h||frei.concat(pl).some(p=>bx[0]<p[2]&&p[0]<bx[2]&&bx[1]<p[3]&&p[1]<bx[3]))return;
+  bx.k=g.k;pl.push(bx);z.forEach((t,i)=>o.push(T(x,y+(i-(z.length-1)/2)*gr*1.12*s+gr*.35*s,s,t,"hl",gr,0,"middle")))});
+ if(!o.length){const x=vb.x+vb.w/2,y=vb.y+vb.h/2,k=hBei(x,y),g=k&&a.g.find(g=>g.k===k);if(g)o.push(T(x,y,s,g.n,"hl",14,0,"middle"))} // tief hineingezoomt: Name in der Mitte
+ $("ghl").innerHTML=o.join("")}
+function hTafel(){const a=HE.d[HE.i],e=sel&&byId[sel];$("hst").textContent="Stand "+a.j;$("hr").value=HE.i;$("hr").setAttribute("aria-valuetext",`${a.j}, ${a.t}`);
+ $("hsu").textContent=e&&(e.y<HVON||e.y>=HBIS)?`${a.t}. Die Zeitstände reichen von ${HE.d[0].j} bis ${HE.d[HE.d.length-1].j}.`:e&&hNah(e.y)===HE.i&&Math.abs(e.y-a.j)>=4?`Nächster Zeitstand zum Ereignis von ${e.ds||e.d}`:a.t;
+ $("hpt").innerHTML=HE.d.map((x,i)=>`<button type="button" data-hi="${i}" style="left:${i/(HE.d.length-1)*100}%"${i===HE.i?' aria-current="true"':""}>${x.j}</button>`).join("");
+ const w=HE.k&&a.g.find(g=>g.k===HE.k),h=$("hi");h.hidden=!w&&!HE.info;$("mapbox").style.setProperty("--hph",$("hp").offsetHeight+"px");
+ if(h.hidden)return;h.scrollTop=0;h.style.setProperty("--c",w?w.c:"var(--line)");
+ h.innerHTML=`<button type="button" class="hx" aria-label="Schliessen">×</button>`+(w?`<h3>${w.n}</h3><p class="hw">${w.w}</p><p>${w.x}</p>${w.u?"<small>Schraffiert: Grenze unsicher, umkämpft oder Gebiet abhängig.</small>":""}${w.e.length?`<div class="he">${w.e.map(i=>`<button type="button" data-go="${i}">${byId[i].ds||byId[i].d}: ${byId[i].t}</button>`).join("")}</div>`:""}`
+  :`<h3>Stand ${a.j}</h3><p>${a.h}</p><p>Tippe auf ein Gebiet für Herrschaft und passende Ereignisse.</p><small><b>Volle Fläche:</b> bekannte Grenze. <b>Schraffiert und gepunktet:</b> unsicher, umkämpft oder abhängig.${a.r?" <b>Gestrichelte Linie:</b> ungefähre Grenze des Heiligen Römischen Reichs ohne Savoyen und Reichsitalien.":""} <b>Ohne Farbe:</b> keine Angabe.</small><small>Grenzen vereinfacht nach Cliopatria (Seshat, CC BY 4.0), einzeln geprüft und stellenweise korrigiert. Schweiz nach heutigen Gemeindegrenzen (swisstopo, BFS). Küsten, Seen und Flüsse: Natural Earth.</small>`)}
+function hStand(i){HE.i=i;if(HE.k&&!HE.d[i].g.some(g=>g.k===HE.k))HE.k=null;hTafel();draw()}
+function hAus(){if(!HE.an)return;HE.an=false;HE.k=null;HE.key="";HE.info=false;["gh","ghl","ghd"].forEach(i=>$(i).innerHTML="");hUeber();geKey=0;hRahmen()}
+function hRahmen(){$("hsw").setAttribute("aria-checked",HE.an);$("mapbox").classList.toggle("her",HE.an);document.querySelector(".app").classList.toggle("her",HE.an);$("hp").hidden=!HE.an;if(!HE.an)$("hi").hidden=true}
+let hLaden=null;
+function hEin(){if(HE.an)return;if(!HE.d){if(!hLaden){$("hsw").setAttribute("aria-busy","true");hLaden=fetch("art/herrschaft.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{HE.d=j;$("hr").max=j.length-1;$("hsw").removeAttribute("aria-busy");hEin()}).catch(()=>{hLaden=null;$("hsw").removeAttribute("aria-busy");const h=$("hi");h.hidden=false;h.innerHTML='<button type="button" class="hx" aria-label="Schliessen">×</button><p>Die Herrschaftsgebiete konnten nicht geladen werden. Versuche es mit Internetverbindung nochmals.</p>'})}return}
+ const e=sel&&byId[sel];HE.an=true;hRahmen();["ge","gel","gl","gr","gc","gm","gdef"].forEach(i=>$(i).innerHTML="");mks=[];lbs=[];hUeber();if(e)HE.i=hNah(e.y);hTafel();const a=asp();setVB({...vb,y:vb.y+(vb.h-vb.w*a)/2,h:vb.w*a});if(e)fitEvent(e);else fly(boxVB(EU,0))}
+const hTreffer=ev=>hBei(...toSvg(ev.clientX,ev.clientY));
+function hBei(x,y){const p=svg.createSVGPoint();p.x=x*100;p.y=y*100;for(const n of $("gh").querySelectorAll(".hf"))if(n.isPointInFill(p))return n.dataset.k;return null}
+function hTipp(ev){const k=hTreffer(ev);HE.k=k===HE.k?null:k;HE.info=false;hTafel();draw();
+ // Verdeckt die Tafel das angetippte Gebiet, rückt die Karte nach oben
+ const h=$("hi");if(!h.hidden&&HE.k){const m=svg.getBoundingClientRect(),t=h.getBoundingClientRect(),z=m.top+50+(t.top-m.top-50)/2;if(ev.clientX<t.right&&ev.clientY>t.top-16)fly({...vb,y:vb.y+(ev.clientY-z)*sc()})}}
 function draw(){
  const s=sc(),e=sel&&byId[sel];fein();
+ if(HE.an){hZeichne(s);return}
  // Reichsflächen (Pfade nur bei Auswahlwechsel neu)
  const gk=e?e.id:null;
  if(gk!==geKey){geKey=gk;geLab=[];$("ge").innerHTML=e?emps(e).map((x,j)=>{const c=EMPC[j%EMPC.length];let big=null,ba=0;const d=x.p.map(r=>{const pts=r.map(P);const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);if(w*h>ba){ba=w*h;big=[(Math.max(...xs)+Math.min(...xs))/2,(Math.max(...ys)+Math.min(...ys))/2]}return"M"+pts.map(p=>p[0].toFixed(2)+" "+p[1].toFixed(2)).join("L")+"Z"}).join("");geLab.push([big,x.n.replace(/ (\(|mit ).*/,""),c]);return`<path class="emp${x.bp===3?"":" vag"}" fill-rule="evenodd" vector-effect="non-scaling-stroke" d="${d}" style="fill:${x.bp===3?c:`url(#eh${j})`};stroke:${c}"/>`}).join(""):"";
@@ -1242,6 +1316,7 @@ svg.addEventListener("pointerup",ev=>{if(!pts.has(ev.pointerId))return;const now
  const wasClick=moved<=slop(ev)&&n===1;
  if(m==="pan"&&!wasClick&&samp.length>1){const a=samp[0],b=samp[samp.length-1],dt=Math.max(16,b[0]-a[0]);if(now-b[0]<70){const vx=(b[1]-a[1])/dt,vy=(b[2]-a[2])/dt;up(ev);if(Math.hypot(vx,vy)>.25)glide(vx,vy);return}}
  up(ev);
+ if(HE.an&&wasClick&&(ev.pointerType==="mouse"||now-downT<600)){if(now-downT<400)lastTap={t:now,x:ev.clientX,y:ev.clientY};const q={clientX:ev.clientX,clientY:ev.clientY};tapT=setTimeout(()=>{lastTap=null;hTipp(q)},ev.pointerType==="mouse"?220:TAPT);return}
  if(wasClick&&(ev.pointerType==="mouse"||now-downT<600)){const id=tapHit(ev);
   // Mit dem Finger erst abwarten, ob ein zweiter Tipp folgt, sonst öffnet der Doppeltipp ein Ereignis statt zu zoomen
   if(id&&ev.pointerType==="mouse"){lastTap=null;go(id);return}
@@ -1254,6 +1329,10 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)gReset()});
 ["contextmenu","selectstart"].forEach(t=>svg.addEventListener(t,ev=>ev.preventDefault()));
 ["gesturestart","gesturechange","dblclick"].forEach(t=>svg.addEventListener(t,ev=>ev.preventDefault()));
 svg.addEventListener("wheel",ev=>{ev.preventDefault();cancelAnimationFrame(anim);zoomAt(Math.exp(ev.deltaY*(ev.ctrlKey?.01:.0015)),ev.clientX,ev.clientY)},{passive:false});
+$("hsw").onclick=()=>{if(HE.an){hAus();const e=sel&&byId[sel];if(e)fitEvent(e);else fitVisible();draw()}else hEin()};
+$("hr").oninput=()=>hStand(+$("hr").value);$("hinfo").onclick=()=>{HE.info=!HE.info||!!HE.k;HE.k=null;hTafel();draw()};
+$("hpt").onclick=ev=>{const b=ev.target.closest("[data-hi]");if(b)hStand(+b.dataset.hi)};
+$("hi").addEventListener("click",ev=>{if(ev.target.closest(".hx")){HE.k=null;HE.info=false;if(HE.an){hTafel();draw()}else $("hi").hidden=true}});
 $("zin").onclick=()=>zoomAnim(1/1.8);$("zout").onclick=()=>zoomAnim(1.8);$("zeu").onclick=()=>fly(boxVB(EU,0));$("zw").onclick=()=>fly(boxVB(WORLD,0));
 
 // Liste und Detail
@@ -1263,7 +1342,7 @@ function chips(){
  $("fTh").innerHTML=F.ep==="alle"?"":`<button type="button" class="chip" style="--c:${EP[F.ep].c}" data-f="th" data-k="" aria-pressed="${!F.th}">Alle Themen</button>`+TH[F.ep].map(([k,n])=>`<button type="button" class="chip" style="--c:${EP[F.ep].c}" data-f="th" data-k="${k}" aria-pressed="${F.th===k}">${n} <small>${E.filter(e=>e.th===k).length}</small></button>`).join("");
  $("fCat").innerHTML=Object.entries(CAT).map(([k,v])=>`<button type="button" class="chip" data-f="cat" data-k="${k}" aria-pressed="${F.cat.has(k)}">${v}</button>`).join("")+`<button type="button" class="chip" style="--c:var(--ch)" data-f="ch" aria-pressed="${F.ch}"><i></i>Nur Schweiz</button>`;
 }
-function fitVisible(){const list=E.filter(e=>vis(e)&&e.g[0]>-60);if(!list.length)return;const ps=list.map(e=>P(e.g)),xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]);fly(boxVB([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],.1,12))}
+function fitVisible(){if(HE.an){hTafel();fly(boxVB(EU,0));return}const list=E.filter(e=>vis(e)&&e.g[0]>-60);if(!list.length)return;const ps=list.map(e=>P(e.g)),xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]);fly(boxVB([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],.1,12))}
 function strip(){const r=$("rail");if(!sel){r.innerHTML="";return}const list=E.filter(vis);if(!list.some(x=>x.id===sel))list.push(byId[sel]);
  r.innerHTML=list.map(e=>`<button type="button" class="rb${e.id===sel?" cur":""}" data-go="${e.id}" style="--c:${col(e)}"${e.id===sel?' aria-current="true"':""}><b>${e.eps.includes("ch")?'<i class="chf" aria-label="Schweiz"></i>':""}${e.ds}</b><span>${e.t}</span></button>`).join("");
  const c=r.querySelector(".cur");if(c)r.scrollTop=c.offsetTop-r.clientHeight/2+c.clientHeight/2}
@@ -1293,7 +1372,7 @@ function detail(id){
 function railMode(on){$("body").classList.toggle("open",on);document.querySelector(".app").classList.toggle("open",on);$("rail").hidden=!on;$("side").style.setProperty("--sh",$("strip").offsetHeight+"px")}
 function showList(){$("detv").hidden=true;$("listv").hidden=false;sel=null;railMode(false);draw();strip();requestAnimationFrame(()=>scrollTo(0,listScroll))}
 function go(id){if(!byId[id])return;if(location.hash!=="#e-"+id)location.hash="e-"+id;else open(id)}
-function open(id){const ev=byId[id];if(!vis(ev)){F.ep=ev.e;F.th=null;F.ch=false;F.cat.add(ev.c);saveF();chips();timeline()}if(!$("detv").hidden||true){if($("detv").hidden)listScroll=scrollY}sel=id;detail(id);$("listv").hidden=true;$("detv").hidden=false;railMode(true);strip();fitEvent(byId[id]);const top=$("side").getBoundingClientRect().top+scrollY-(innerWidth<=900?svg.clientHeight:0);if(scrollY>top)scrollTo(0,top)}
+function open(id){const ev=byId[id];if(!vis(ev)){F.ep=ev.e;F.th=null;F.ch=false;F.cat.add(ev.c);saveF();chips();timeline()}if(!$("detv").hidden||true){if($("detv").hidden)listScroll=scrollY}sel=id;if(HE.an){if(ev.y<HVON||ev.y>=HBIS)hAus();else{HE.k=null;HE.info=false;HE.i=hNah(ev.y);hTafel()}}detail(id);$("listv").hidden=true;$("detv").hidden=false;railMode(true);strip();fitEvent(byId[id]);const top=$("side").getBoundingClientRect().top+scrollY-(innerWidth<=900?$("mapbox").offsetHeight:0);if(scrollY>top)scrollTo(0,top)}
 
 // Artikel
 const ACACHE={};
